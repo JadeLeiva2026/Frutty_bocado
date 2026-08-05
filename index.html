@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutty Bocado — Encuesta</title>
+    <style>
+        * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif;}
+        body {background:linear-gradient(135deg, #E8F5E9, #C8E6C9); min-height:100vh; padding:20px;}
+        .contenedor {max-width:650px; margin:0 auto; background:#FFF; border-radius:24px; padding:30px; box-shadow:0 6px 25px rgba(76,175,80,0.15);}
+        .cabecera {text-align:center; margin-bottom:25px;}
+        .logo-principal {width:260px; height:260px; border-radius:12px; object-fit:contain; margin-bottom:10px;}
+        h1 {color:#2E7D32; font-size:clamp(24px,5vw,36px); margin-bottom:5px;}
+        .eslogan {color:#4CAF50; font-size:16px; font-style:italic; margin-bottom:15px;}
+        .contador {background:linear-gradient(90deg, #A5D6A7, #66BB6A); color:#1B5E20; padding:10px 22px; border-radius:30px; display:inline-block; font-weight:bold; font-size:15px; box-shadow:0 2px 8px rgba(76,175,80,0.2);}
+        .introduccion {color:#37474F; font-size:16px; line-height:1.6; margin-bottom:20px; text-align:center;}
+        .divisor {border:none; border-top:2px dashed #A5D6A7; margin:20px 0;}
+        label.titulo-pregunta {display:block; color:#2E7D32; font-weight:bold; font-size:16px; margin:22px 0 10px 0; line-height:1.5;}
+        input[type="text"], input[type="email"] {width:100%; padding:13px; border:2px solid #A5D6A7; border-radius:10px; font-size:15px; margin-bottom:8px;}
+        input:focus {outline:none; border-color:#4CAF50; box-shadow:0 0 0 4px rgba(76,175,80,0.15);}
+        .opcion {display:flex; align-items:center; padding:12px; border:2px solid #E8F5E9; border-radius:10px; margin-bottom:8px; cursor:pointer; background:#FAFFFA;}
+        .opcion:hover {background:#E8F5E9; border-color:#81C784; transform:translateX(4px);}
+        .opcion input {margin-right:12px; width:19px; height:19px; accent-color:#2E7D32; cursor:pointer; flex-shrink:0;}
+        .btn-enviar {width:100%; background:linear-gradient(90deg, #4CAF50, #2E7D32); color:white; border:none; padding:15px; font-size:17px; font-weight:bold; border-radius:12px; cursor:pointer; margin-top:30px; box-shadow:0 4px 12px rgba(76,175,80,0.3);}
+        .btn-enviar:hover {transform:translateY(-2px); box-shadow:0 6px 18px rgba(76,175,80,0.4);}
+        .mensaje-exito {display:none; text-align:center; color:#2E7D32; font-size:18px; font-weight:bold; margin-top:22px; padding:18px; background:#E8F5E9; border-radius:12px; border:2px solid #A5D6A7;}
+        .requerido {color:#D32F2F;}
+        @media (max-width:480px) {.contenedor{padding:20px;} h1{font-size:22px;} .logo-principal{width:180px; height:180px;} .opcion{padding:10px; font-size:14px;}}
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <img src="bocadologo.jpeg" alt="Frutty Bocado" class="logo-principal">
+            <h1>¡FRUTTY BOCADO!</h1>
+            <p class="eslogan">Encuesta sobre Preferencias de Snacks de Fruta Preparada</p>
+            <div class="contador" id="contadorRespuestas">👤 Respuestas completadas: Cargando...</div>
+        </div>
+        <p class="introduccion">¡Hola! Ayúdanos a ofrecerte los mejores productos. Responde con sinceridad, tus respuestas nos ayudarán mucho. 🍍🥭</p>
+        <hr class="divisor">
+        <form id="formularioEncuesta">
+            <label class="titulo-pregunta">📝 Nombre Completo <span class="requerido">*</span></label>
+            <input type="text" id="nombre" placeholder="Escribe tu nombre completo" required>
+            <label class="titulo-pregunta">📧 Correo Electrónico <span class="requerido">*</span></label>
+            <input type="email" id="correo" placeholder="tu.correo@ejemplo.com" required>
+
+            <label class="titulo-pregunta">1. ¿Con qué frecuencia consumes snacks o fruta picada con chamoy y tajín? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p1" value="Todos los días" required> a) Todos los días</label>
+            <label class="opcion"><input type="radio" name="p1" value="2 a 3 veces por semana"> b) 2 a 3 veces por semana</label>
+            <label class="opcion"><input type="radio" name="p1" value="1 vez a la semana"> c) 1 vez a la semana</label>
+            <label class="opcion"><input type="radio" name="p1" value="Ocasionalmente / Casi nunca"> d) Ocasionalmente / Casi nunca</label>
+
+            <label class="titulo-pregunta">2. ¿En qué horario te da más antojo de comer fruta con chamoy y tajín? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p2" value="Por la mañana" required> a) Por la mañana (recreo / primer descanso)</label>
+            <label class="opcion"><input type="radio" name="p2" value="A mediodía / Almuerzo"> b) A mediodía / Almuerzo</label>
+            <label class="opcion"><input type="radio" name="p2" value="Por la tarde"> c) Por la tarde</label>
+            <label class="opcion"><input type="radio" name="p2" value="En cualquier momento"> d) En cualquier momento del día</label>
+
+            <label class="titulo-pregunta">3. ¿Qué fruta NO puede faltar en tu vaso o plato? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p3" value="Mango" required> a) Mango 🥭</label>
+            <label class="opcion"><input type="radio" name="p3" value="Piña"> b) Piña 🍍</label>
+            <label class="opcion"><input type="radio" name="p3" value="Pepino"> c) Pepino 🥒</label>
+            <label class="opcion"><input type="radio" name="p3" value="Sandía"> d) Sandía 🍉</label>
+
+            <label class="titulo-pregunta">4. ¿Cómo prefieres la combinación de tu porción de fruta? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p4" value="Mixta" required> a) Mixta (varias frutas combinadas)</label>
+            <label class="opcion"><input type="radio" name="p4" value="Solo frutas dulces"> b) Solo frutas dulces (mango, sandía, etc.)</label>
+            <label class="opcion"><input type="radio" name="p4" value="Solo opciones frescas/ácidas"> c) Solo opciones frescas/ácidas (pepino, piña)</label>
+            <label class="opcion"><input type="radio" name="p4" value="De una sola fruta"> d) De una sola fruta a mi elección</label>
+
+            <label class="titulo-pregunta">5. ¿Qué nivel de picoso/ácido prefieres en tu preparación? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p5" value="Ligero" required> a) Ligero (más chamoy dulce que chile)</label>
+            <label class="opcion"><input type="radio" name="p5" value="Balanceado"> b) Balanceado (mitad chamoy y mitad tajín)</label>
+            <label class="opcion"><input type="radio" name="p5" value="Bien picante"> c) Bien picante (bastante tajín y chamoy extra)</label>
+            <label class="opcion"><input type="radio" name="p5" value="Con limón abundante"> d) Con limón abundante adicional</label>
+
+            <label class="titulo-pregunta">6. ¿Qué ingrediente extra (topping) le agregarías a tu fruta? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p6" value="Gomitas picosas" required> a) Gomitas picosas 🍬</label>
+            <label class="opcion"><input type="radio" name="p6" value="Cacahuates / Maní japonés"> b) Cacahuates / Maní japonés 🥜</label>
+
+            <label class="titulo-pregunta">7. ¿En qué presentación prefieres comprar tu fruta? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p7" value="Vaso transparente" required> a) Vaso transparente con tapa (fácil de llevar)</label>
+            <label class="opcion"><input type="radio" name="p7" value="Plato/tazón ancho"> b) Plato/tazón ancho (con más espacio para toppings)</label>
+            <label class="opcion"><input type="radio" name="p7" value="Bolsita tradicional"> c) Bolsita tradicional</label>
+            <label class="opcion"><input type="radio" name="p7" value="Indiferente"> d) Indiferente, mientras esté bien servida</label>
+
+            <label class="titulo-pregunta">8. ¿Cuánto estarías dispuesto(a) a pagar por un vaso/plato mediano bien servido? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p8" value="L 30.00" required> a) L 30.00</label>
+            <label class="opcion"><input type="radio" name="p8" value="L 35.00"> b) L 35.00</label>
+            <label class="opcion"><input type="radio" name="p8" value="L 40.00"> c) L 40.00</label>
+            <label class="opcion"><input type="radio" name="p8" value="Más de L 40.00"> d) Más de L 40.00</label>
+
+            <label class="titulo-pregunta">9. Si ofrecemos un topping extra, ¿pagarías L 5.00 a L 10.00 adicionales? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p9" value="Sí, definitivamente" required> a) Sí, definitivamente</label>
+            <label class="opcion"><input type="radio" name="p9" value="Tal vez"> b) Tal vez, dependiendo del ingrediente</label>
+            <label class="opcion"><input type="radio" name="p9" value="No"> c) No, prefiero la fruta básica</label>
+
+            <label class="titulo-pregunta">10. ¿Qué factor influye más para comprar tu snack en la escuela? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p10" value="Higiene y limpieza" required> a) La higiene y limpieza del producto</label>
+            <label class="opcion"><input type="radio" name="p10" value="Precio accesible"> b) El precio accesible</label>
+            <label class="opcion"><input type="radio" name="p10" value="Buena cantidad"> c) La buena cantidad/porción</label>
+            <label class="opcion"><input type="radio" name="p10" value="Rapidez"> d) La rapidez en el servicio</label>
+
+            <label class="titulo-pregunta">11. ¿Por qué medio te resultaría más cómodo ver el menú o encargar? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p11" value="En el stand" required> a) Directamente en el stand / punto de venta</label>
+            <label class="opcion"><input type="radio" name="p11" value="Redes sociales"> b) Redes sociales (Instagram / TikTok)</label>
+            <label class="opcion"><input type="radio" name="p11" value="WhatsApp"> c) Mensaje directo por WhatsApp</label>
+            <label class="opcion"><input type="radio" name="p11" value="Afiches"> d) Afiches o carteles en la escuela</label>
+
+            <label class="titulo-pregunta">12. ¿Qué tipo de promoción te llamaría más la atención? <span class="requerido">*</span></label>
+            <label class="opcion"><input type="radio" name="p12" value="2x1" required> a) 2x1 en días específicos</label>
+            <label class="opcion"><input type="radio" name="p12" value="Combo fruta + bebida"> b) Combo de fruta + bebida natural</label>
+            <label class="opcion"><input type="radio" name="p12" value="Cliente frecuente"> c) Tarjeta de cliente frecuente (la 5ta a mitad de precio)</label>
+            <label class="opcion"><input type="radio" name="p12" value="Descuento con amigo"> d) Descuento al comprar con un amigo</label>
+
+            <button type="submit" class="btn-enviar">✅ Enviar Mi Encuesta</button>
+        </form>
+        <div class="mensaje-exito" id="mensajeExito">🎉 ¡Gracias por ayudarnos a mejorar! Tu respuesta ha sido guardada con éxito.</div>
+    </div>
+
+    <script>
+        // ✅ TU ENLACE YA ESTÁ PUESTO AQUÍ
+        const URL_BASE = "https://sheetdb.io/api/v1/aax04rj6ecaj2";
+
+        // CARGAR CONTADOR AL ABRIR LA PÁGINA
+        async function cargarContador() {
+            try {
+                const res = await fetch(URL_BASE);
+                const datos = await res.json();
+                document.getElementById('contadorRespuestas').innerHTML = 
+                    `👤 Respuestas completadas: ${datos.length}`;
+            } catch {
+                document.getElementById('contadorRespuestas').innerHTML = 
+                    `👤 Respuestas completadas: ???`;
+            }
+        }
+        cargarContador();
+
+        // ENVIAR RESPUESTA A TU HOJA DE GOOGLE
+        document.getElementById('formularioEncuesta').addEventListener('submit', async e => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const p1 = document.querySelector('input[name=p1]:checked').value;
+            const p2 = document.querySelector('input[name=p2]:checked').value;
+            const p3 = document.querySelector('input[name=p3]:checked').value;
+            const p4 = document.querySelector('input[name=p4]:checked').value;
+            const p5 = document.querySelector('input[name=p5]:checked').value;
+            const p6 = document.querySelector('input[name=p6]:checked').value;
+            const p7 = document.querySelector('input[name=p7]:checked').value;
+            const p8 = document.querySelector('input[name=p8]:checked').value;
+            const p9 = document.querySelector('input[name=p9]:checked').value;
+            const p10 = document.querySelector('input[name=p10]:checked').value;
+            const p11 = document.querySelector('input[name=p11]:checked').value;
+            const p12 = document.querySelector('input[name=p12]:checked').value;
+
+            const respuesta = { nombre, correo, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, fecha: new Date().toLocaleString() };
+
+            // GUARDAR EN TU HOJA
+            await fetch(URL_BASE, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(respuesta)
+            });
+
+            // ACTUALIZAR CONTADOR
+            cargarContador();
+
+            // MENSAJE Y LIMPIAR
+            document.getElementById('mensajeExito').style.display = 'block';
+            e.target.reset();
+            setTimeout(() => document.getElementById('mensajeExito').style.display = 'none', 6000);
+        });
+    </script>
+</body>
+</html>
